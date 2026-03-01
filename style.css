@@ -1,0 +1,417 @@
+:root {
+    /* Colores basados en la imagen proporcionada */
+    --bg-color: #b5b6b8;
+    /* Gris del fondo de la pantalla */
+
+    /* Colores de las tarjetas */
+    --card-bg: #1c1c1e;
+    --card-bg-gradient: linear-gradient(160deg, #242426 0%, #1a1a1c 100%);
+    --card-border: 1px solid rgba(255, 255, 255, 0.04);
+
+    /* Textos */
+    --text-primary: #ffffff;
+    --text-secondary: #8e8e93;
+
+    /* Acentos */
+    --accent-green: #30d158;
+    /* Color verde de los % positivos */
+    --accent-red: #ff453a;
+    /* Color rojo de los % negativos */
+    --accent-blue: #0a84ff;
+    /* Color del chart / iconos */
+    --accent-purple: #bf5af2;
+
+    /* Dimensiones */
+    --card-radius: 24px;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 30px 20px;
+}
+
+/* Grid Layout Principal */
+.dashboard-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(300px, 1fr));
+    grid-auto-rows: minmax(280px, auto);
+    gap: 24px;
+    max-width: 1100px;
+    width: 100%;
+}
+
+/* Estilo de las Tarjetas */
+.card {
+    background: var(--card-bg-gradient);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    padding: 28px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Asignación en el Grid */
+.greeting-card {
+    grid-column: span 1;
+}
+
+.weather-card {
+    grid-column: span 1;
+}
+
+.todo-card {
+    grid-column: span 1;
+}
+
+.news-card {
+    grid-column: span 3;
+}
+
+/* Headers (Icono + Título) */
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.card-header h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.icon {
+    font-size: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px;
+    border-radius: 50%;
+}
+
+.badge {
+    margin-left: auto;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.badge:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.badge.active {
+    background: var(--accent-blue);
+    color: white;
+}
+
+.badge.positive {
+    color: var(--accent-green);
+    background: rgba(48, 209, 88, 0.15);
+}
+
+.badge.negative {
+    color: var(--accent-red);
+    background: rgba(255, 69, 58, 0.15);
+}
+
+/* Tipografía */
+h1 {
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 4px;
+}
+
+p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tarjeta: Saludo */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #333;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.greeting-info h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.clock-display {
+    text-align: center;
+    margin: 10px 0 20px 0;
+}
+
+.clock-display h1 {
+    font-size: 54px;
+    background: linear-gradient(90deg, #fff, #aaa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Botones estilo "Send/Receive" */
+.quick-actions {
+    display: flex;
+    justify-content: center;
+}
+
+.action-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px;
+    padding: 10px 24px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Footers de Datos */
+.card-footer-stats {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 16px;
+    margin-top: auto;
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat .label {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.stat .value {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* Elemento del Chart en Clima */
+.weather-chart-placeholder {
+    height: 40px;
+    margin: 20px 0;
+}
+
+.chart-path {
+    stroke: var(--accent-purple);
+    stroke-width: 2;
+    stroke-dasharray: 150;
+    stroke-dashoffset: 150;
+    animation: dash 2s linear forwards;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Tarjeta Tareas (To-Do) */
+.todo-main {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 180px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-right: 5px;
+}
+
+/* Scrollbar custom para la lista */
+.todo-main::-webkit-scrollbar {
+    width: 4px;
+}
+
+.todo-main::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.todo-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Custom Checkbox */
+.todo-checkbox {
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-secondary);
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: var(--transition);
+}
+
+.todo-checkbox:checked {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+}
+
+.todo-checkbox:checked::after {
+    content: '✓';
+    position: absolute;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    left: 4px;
+    top: -1px;
+}
+
+.todo-text {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.todo-item.done .todo-text {
+    color: var(--text-secondary);
+    text-decoration: line-through;
+}
+
+.todo-date {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.3);
+    margin-top: 4px;
+    display: block;
+}
+
+/* Tarjeta Noticias */
+.news-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.news-item {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 18px;
+    border-radius: 16px;
+    border-left: 3px solid var(--accent-blue);
+}
+
+.news-item h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: var(--text-primary);
+}
+
+.news-item p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.loading-pulse {
+    animation: pulse 1.5s infinite ease-in-out;
+    color: var(--text-secondary);
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.5;
+    }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .dashboard-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-card {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-container {
+        grid-template-columns: 1fr;
+    }
+
+    .greeting-card,
+    .weather-card,
+    .todo-card,
+    .news-card {
+        grid-column: span 1;
+    }
+}
